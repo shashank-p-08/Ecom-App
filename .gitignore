@@ -2,6 +2,7 @@
 
 # dependencies
 node_modules/
+jspm_packages/
 
 # Expo
 .expo/
@@ -33,7 +34,6 @@ yarn-error.*
 # local env files
 .env
 .env.*
-.env*.local
 !.env.example
 
 # typescript
@@ -44,3 +44,73 @@ app-example
 # generated native folders
 /ios
 /android
+
+# Logs
+logs
+*.log
+lerna-debug.log*
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage
+lib-cov
+coverage
+*.lcov
+.nyc_output
+
+# Build tools
+.grunt
+bower_components
+.lock-wscript
+build/Release
+
+# Package manager caches
+.npm
+.yarn-integrity
+.pnpm-store
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# Optional caches
+.eslintcache
+.stylelintcache
+.node_repl_history
+*.tgz
+
+# Framework build outputs
+.next
+out
+.nuxt
+.output
+.cache
+.parcel-cache
+.vuepress/dist
+.temp
+.svelte-kit/
+**/.vitepress/dist
+**/.vitepress/cache
+.docusaurus
+.serverless/
+.fusebox/
+.dynamodb/
+.firebase/
+.vite/
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Misc
+.tern-port
+.vscode-test
+web_modules/
