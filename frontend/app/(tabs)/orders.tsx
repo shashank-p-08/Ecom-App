@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import { Alert, Modal, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useCart } from '../../context/CartContext';
+import { useCart } from '../../store/hooks';
 import { orderAPI, returnAPI } from '../../services/api';
 
 export default function Orders() {

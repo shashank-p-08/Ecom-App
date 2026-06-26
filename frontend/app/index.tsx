@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, SafeAreaView, Text, View } from 'react-native';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../store/hooks';
 
 export default function Splash() {
   const router = useRouter();

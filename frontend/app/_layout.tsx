@@ -1,33 +1,55 @@
-import { useEffect } from "react";
-import { Stack } from "expo-router";
-import * as SplashScreen from "expo-splash-screen";
-import { StripeProvider } from "@stripe/stripe-react-native";
-import { CartProvider } from "../context/CartContext";
-import "../global.css";
+import { useEffect } from 'react';
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StripeProvider } from '@stripe/stripe-react-native';
+import { Provider } from 'react-redux';
+import { store } from '../store';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
+import { loadAuthState } from '../store/slices/authSlice';
+import { fetchCart } from '../store/slices/cartSlice';
+import { fetchWishlist } from '../store/slices/wishlistSlice';
+import { fetchOrders } from '../store/slices/ordersSlice';
+import { fetchAddresses } from '../store/slices/addressesSlice';
+import { refreshProfile } from '../store/slices/authSlice';
+import '../global.css';
 
-// Prevent the native splash screen from auto-hiding before asset loading is complete
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-export default function RootLayout() {
+function AppNavigator() {
+  const dispatch = useAppDispatch();
+  const isAuthenticated = useAppSelector((s) => s.auth.isAuthenticated);
+
   useEffect(() => {
-    // Hide the native splash screen once RootLayout is mounted, handing off to our custom splash screen
+    dispatch(loadAuthState());
     SplashScreen.hideAsync().catch(() => {});
   }, []);
 
+  useEffect(() => {
+    if (isAuthenticated) {
+      dispatch(fetchCart());
+      dispatch(fetchWishlist());
+      dispatch(fetchOrders());
+      dispatch(fetchAddresses());
+      dispatch(refreshProfile());
+    }
+  }, [isAuthenticated]);
+
   return (
-    <StripeProvider
-      publishableKey={
-        process.env.EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY || ""
-      }
-    >
-      <CartProvider>
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="index" />
-          <Stack.Screen name="landing" />
-          <Stack.Screen name="auth" />
-          <Stack.Screen name="(tabs)" />
-        </Stack>
-      </CartProvider>
-    </StripeProvider>
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="index" />
+      <Stack.Screen name="landing" />
+      <Stack.Screen name="auth" />
+      <Stack.Screen name="(tabs)" />
+    </Stack>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <Provider store={store}>
+      <StripeProvider publishableKey={process.env.EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY || ''}>
+        <AppNavigator />
+      </StripeProvider>
+    </Provider>
   );
 }

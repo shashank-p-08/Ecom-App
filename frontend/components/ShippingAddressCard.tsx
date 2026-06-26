@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Address } from '../context/CartContext';
+import { Address } from '../store/hooks';
 
 interface ShippingAddressCardProps {
   addresses: Address[];

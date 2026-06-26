@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useRef } from 'react';
 import { Animated, Image, PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
-import { CartItem } from '../context/CartContext';
+import { CartItem } from '../store/hooks';
 
 const SWIPE_THRESHOLD = -80;
 

@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import { Image, Pressable, SafeAreaView, ScrollView, Text, View } from 'react-native';
-import { useCart } from '../../context/CartContext';
+import { useCart } from '../../store/hooks';
 
 export default function Wishlist() {
   const { wishlist, removeFromWishlist, addToCart, cart, updateQuantity } = useCart();
