@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import { Text, View } from 'react-native';
-import { useCart } from '../../context/CartContext';
+import { useCart } from '../../store/hooks';
 
 function CartIconWithBadge({ color, size }: { color: string; size: number }) {
   const { getCartCount } = useCart();

@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect } from 'react';
 import { ActivityIndicator, Alert, Image, Modal, Pressable, SafeAreaView, ScrollView, Text, TextInput, View } from 'react-native';
-import { useCart } from '../../context/CartContext';
+import { useCart } from '../../store/hooks';
 import { addressAPI, paymentMethodAPI } from '../../services/api';
 
 const menuItems = [

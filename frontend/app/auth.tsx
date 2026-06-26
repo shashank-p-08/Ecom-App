@@ -4,7 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as WebBrowser from 'expo-web-browser';
 import React from 'react';
 import { ActivityIndicator, Alert, Pressable, SafeAreaView, ScrollView, Text, TextInput, View } from 'react-native';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../store/hooks';
 
 WebBrowser.maybeCompleteAuthSession();
 

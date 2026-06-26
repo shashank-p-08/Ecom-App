@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import React, { useCallback, useState } from 'react';
 import { Alert, RefreshControl, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Address, useCart } from '../../context/CartContext';
+import { Address, useCart } from '../../store/hooks';
 import { addressAPI, stripeAPI } from '../../services/api';
 import { useStripe } from '@stripe/stripe-react-native';
 
