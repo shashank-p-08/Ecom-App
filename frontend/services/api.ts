@@ -3,7 +3,7 @@ import Constants from 'expo-constants';
 
 // Get API URL from environment variables
 // Falls back to local network IP for development
-export const API_URL = Constants.expoConfig?.extra?.apiUrl || 'http://192.168.1.70:5000/api';
+export const API_URL = Constants.expoConfig?.extra?.apiUrl || 'http://192.168.1.9:5000/api';
 
 // Log API URL in development for debugging
 if (__DEV__) {

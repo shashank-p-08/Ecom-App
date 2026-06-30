@@ -10,6 +10,9 @@ import { Product } from "../modules/products/entities/product.entity";
 import { ReturnRequest } from "../modules/returns/entities/return.entity";
 import { User } from "../modules/users/entities/user.entity";
 import { WishlistItem } from "../modules/wishlist/entities/wishlist-item.entity";
+import { AiConfig } from "../modules/ai-search/entities/ai-config.entity";
+import { ProductEmbedding } from "../modules/ai-search/entities/product-embedding.entity";
+import { SearchLog } from "../modules/ai-search/entities/search-log.entity";
 
 export const databaseConfig = (
   configService: ConfigService,
@@ -32,8 +35,11 @@ export const databaseConfig = (
     Address,
     PaymentMethod,
     ReturnRequest,
+    AiConfig,
+    ProductEmbedding,
+    SearchLog,
   ],
-  synchronize: false,
+  synchronize: configService.get<string>("NODE_ENV") !== "production",
   logging: configService.get<string>("NODE_ENV") === "development",
   ssl:
     configService.get<string>("DB_SSL") === "true"
